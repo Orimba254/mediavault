@@ -1,0 +1,30 @@
+/* Form fields. Edit here to change form fields. */
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field label {
+  font-size: 13px;
+  font-weight: 650;
+}
+.field input,.field select {
+  min-height: 44px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--color-surface);
+  width: 100%;
+}
+.filter-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.filter-row .field {
+  min-width: 150px;
+  flex: 1;
+}
+.filter-row .field--search {
+  flex: 2;
+}

@@ -1,0 +1,97 @@
+{
+  "_meta": {
+    "schemaVersion": "2.0.0",
+    "purpose": "MediaVault initial configuration",
+    "demo": false
+  },
+  "organizations": [
+    {
+      "id": "org-template",
+      "name": "Organization template",
+      "demo": false
+    }
+  ],
+  "roles": [
+    {
+      "id": "admin",
+      "label": "Administrator",
+      "permissions": [
+        "asset.read",
+        "asset.download",
+        "asset.edit",
+        "asset.upload",
+        "rights.manage",
+        "workspace.manage",
+        "portal.manage",
+        "analytics.read",
+        "studio.use",
+        "field.submit"
+      ]
+    },
+    {
+      "id": "communications-manager",
+      "label": "Communications manager",
+      "permissions": [
+        "asset.read",
+        "asset.download",
+        "asset.edit",
+        "asset.upload",
+        "rights.manage",
+        "workspace.manage",
+        "portal.manage",
+        "analytics.read",
+        "studio.use",
+        "field.submit"
+      ]
+    },
+    {
+      "id": "staff",
+      "label": "Staff",
+      "permissions": [
+        "asset.read",
+        "asset.download",
+        "workspace.comment",
+        "field.submit",
+        "studio.use"
+      ]
+    },
+    {
+      "id": "partner",
+      "label": "Partner",
+      "permissions": [
+        "asset.read",
+        "asset.download",
+        "workspace.comment",
+        "field.submit"
+      ]
+    },
+    {
+      "id": "donor",
+      "label": "Donor",
+      "permissions": [
+        "asset.read",
+        "asset.download"
+      ]
+    },
+    {
+      "id": "public",
+      "label": "Public",
+      "permissions": [
+        "asset.read",
+        "asset.download"
+      ]
+    },
+    {
+      "id": "field-contributor",
+      "label": "Field contributor",
+      "permissions": [
+        "asset.read",
+        "field.submit",
+        "asset.upload"
+      ]
+    }
+  ],
+  "users": [],
+  "defaultRoleId": "communications-manager",
+  "authenticationMode": "authenticated"
+}

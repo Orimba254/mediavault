@@ -1,0 +1,19 @@
+/* Empty, error and loading states. Edit here to change empty, error and loading states. */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  border: 1px dashed var(--color-control-border);
+  border-radius: var(--radius-lg);
+  padding: 38px 20px;
+  color: var(--color-text-muted);
+}
+.empty-state>.icon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-primary);
+}
+.empty-state h3 {
+  color: var(--color-text);
+}

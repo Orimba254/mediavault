@@ -1,0 +1,87 @@
+/* Design tokens and theme overrides. Edit here to change design tokens and theme overrides. */
+@font-face {
+  font-family: Manrope;
+  src: local("Manrope");
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: local("Inter");
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --color-primary: #0149CA;
+  --color-primary-hover: #003BA6;
+  --color-on-primary: #FFFFFF;
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #EDEFF3;
+  --color-text: #1B2835;
+  --color-text-muted: #666A6D;
+  --color-border: #DCE0E6;
+  --color-accent: #FF2C4B;
+  --color-highlight: #FFF5F8;
+  --color-warning: #FFBF00;
+  --color-warning-text: #785500;
+  --color-success: #13734F;
+  --color-danger: #B42318;
+  --color-focus: #0149CA;
+  --color-primary-soft: #EAF1FF;
+  --color-control-border: #858D98;
+  --color-hero: #F2F5FA;
+  --logo-blue: #005AC6;
+  --logo-orange: #F74B17;
+  --logo-yellow: #FFC722;
+  --logo-turquoise: #00C7C9;
+  --font-heading: Manrope,"Segoe UI",Arial,sans-serif;
+  --font-body: Inter,"Segoe UI",Arial,sans-serif;
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-body: 1rem;
+  --text-card: 1.125rem;
+  --text-section: 1.75rem;
+  --text-page: 2.25rem;
+  --text-hero: clamp(2.6rem,4.4vw,3.5rem);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-float: 0 12px 36px #1B283514;
+  --motion-fast: 120ms;
+  --motion-normal: 200ms;
+  --header-height: 72px;
+  --sidebar-width: 248px;
+  --content-max: 1600px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #78A7FF;
+  --color-primary-hover: #A0C0FF;
+  --color-on-primary: #000000;
+  --color-background: #000000;
+  --color-surface: #121212;
+  --color-surface-alt: #202020;
+  --color-text: #FFFFFF;
+  --color-text-muted: #B5B5B5;
+  --color-border: #363636;
+  --color-accent: #FF6077;
+  --color-highlight: #2B2023;
+  --color-warning-text: #FFBF00;
+  --color-success: #63D6A0;
+  --color-danger: #FF8C82;
+  --color-focus: #78A7FF;
+  --color-primary-soft: #252525;
+  --color-control-border: #858585;
+  --color-hero: #121212;
+  --shadow-float: 0 12px 36px #0005;
+}

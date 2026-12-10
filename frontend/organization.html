@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Organization page structure. Edit here to change semantic shell markup; page content is rendered by its external controller. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MediaVault — private digital asset management workspace.">
+  <title>Organization | MediaVault</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/brand/mediavault-symbol.png" type="image/png">
+  <link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/tenant-brand.css">
+  <script type="module" src="js/pages/organization.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <div id="app-header"></div>
+    <div class="app-layout">
+      <div id="app-sidebar"></div>
+      <main id="main-content" class="app-main" tabindex="-1" aria-busy="true">
+        <p role="status">Loading MediaVault workspace…</p>
+        <noscript><p>Enable JavaScript and start the MediaVault application server.</p></noscript>
+      </main>
+    </div>
+    <div id="app-footer"></div>
+  </div>
+  <div id="toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>

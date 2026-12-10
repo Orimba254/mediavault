@@ -1,0 +1,7 @@
+/* Shared gallery and audience selection fields. Edit here to change dialog pickers. */
+.gallery-picker {display:grid;gap:8px;padding:12px;border:1px solid var(--color-control-border);border-radius:var(--radius-md);max-height:280px;overflow:auto;min-width:0;}
+.gallery-picker legend {font-weight:650;padding:0 5px;}
+.gallery-picker__item {display:flex;align-items:center;gap:10px;min-height:36px;overflow-wrap:anywhere;}
+.gallery-picker__item input {width:18px;height:18px;flex:none;accent-color:var(--color-primary);}
+.gallery-picker__item small {display:block;}
+.field textarea {width:100%;min-height:80px;background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-control-border);border-radius:6px;padding:10px 12px;font:inherit;resize:vertical;}

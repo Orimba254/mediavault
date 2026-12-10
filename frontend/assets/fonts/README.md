@@ -1,0 +1,2 @@
+# Local typography
+Edit here to document installed or organization-approved typefaces. The design specifies Manrope and Inter. Batch 1 uses locally installed versions if available and Segoe UI/Arial otherwise. No fonts are bundled and no external font requests are made. To use your licensed local WOFF2 copies, place them here and update `css/tokens.css` @font-face sources. Check the font licenses before distributing a build.

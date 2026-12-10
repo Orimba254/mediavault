@@ -1,0 +1,13 @@
+/* Branded photography-first portals. Edit here to change audience portal presentation. */
+.portal-filter,.portal-actions {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.portal-filter [aria-pressed="true"] {background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary);}
+.portal-gallery {margin-top:20px;}
+.portal-hero {display:grid;grid-template-columns:1fr 1fr;min-height:300px;background:var(--color-surface-alt);border-radius:var(--radius-lg);overflow:hidden;}
+.portal-hero__copy {padding:clamp(20px,4vw,48px);display:grid;gap:12px;align-content:center;}
+.portal-hero__copy h2 {font-size:clamp(28px,4vw,48px);line-height:1.15;overflow-wrap:anywhere;}
+.portal-hero__visual {display:grid;place-items:center;min-height:200px;}
+.portal-hero__visual img {width:100%;height:100%;object-fit:cover;}
+.portal-logo {width:175px;max-width:100%;height:auto;}
+.portal-logo--dark,:root[data-theme="dark"] .portal-logo--light {display:none;}
+:root[data-theme="dark"] .portal-logo--dark {display:block;}
+@media(max-width:760px){.portal-hero{grid-template-columns:1fr;}.portal-hero__visual{min-height:160px;max-height:240px;overflow:hidden;}}

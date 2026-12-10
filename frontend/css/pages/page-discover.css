@@ -1,0 +1,103 @@
+/* Discover page. Edit here to change discover page. */
+.discover-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1.06fr) minmax(0,1fr);
+  gap: 26px;
+  align-items: center;
+  padding: clamp(22px,3.2vw,48px);
+  background: var(--color-hero);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 320px;
+}
+.discover-hero__copy {
+  display: grid;
+  gap: 18px;
+  align-content: center;
+}
+.discover-hero h1 {
+  font-size: var(--text-hero);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  max-width: 620px;
+}
+.discover-hero__copy>p:not(.eyebrow) {
+  color: var(--color-text-muted);
+  font-size: 16px;
+  max-width: 470px;
+}
+.discover-hero__visual {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  aspect-ratio: 1.35;
+  min-width: 0;
+}
+.discover-hero__tile {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-surface-alt);
+}
+.discover-hero__tile:first-child {
+  grid-row: span 2;
+}
+.discover-hero__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.discover-search {
+  margin-top: 26px;
+}
+.discover-hero__copy .eyebrow {
+  color: var(--color-primary);
+}
+.discover-search__heading {
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.discover-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+@media(max-width:1100px) {
+  .discover-hero {
+    gap: 20px;
+  }
+  .discover-hero h1 {
+    font-size: clamp(2.2rem,4vw,3rem);
+  }
+}
+@media(max-width:680px) {
+  .discover-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px;
+  }
+  .discover-hero__visual {
+    aspect-ratio: 2.05;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-rows: 1fr;
+  }
+  .discover-hero__tile:first-child {
+    grid-row: auto;
+  }
+  .discover-hero h1 {
+    font-size: 2.65rem;
+  }
+}
+.discover-shortcuts { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+
+/* Phase 5: a role-specific review rail with direct workflow links. */
+.discover-hero{border:1px solid var(--color-border);position:relative;}
+.discover-hero__visual:empty{display:none;}.discover-hero:has(.discover-hero__visual:empty){grid-template-columns:1fr;min-height:250px;}
+.discover-review-queue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:center;margin-top:28px;padding:22px;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface);}
+.discover-review-queue h2{margin:5px 0 7px;}.discover-review-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.discover-review-links>.button{grid-column:1/-1;justify-self:start;}
+.discover-review-link{border:1px solid var(--color-border);border-radius:var(--radius-md);padding:14px;background:var(--color-surface-alt);display:grid;gap:3px;color:var(--color-text);}.discover-review-link strong{font-size:1.7rem;letter-spacing:-.04em;color:var(--color-primary);}.discover-review-link span{font-size:.82rem;}.discover-review-link:hover{border-color:var(--color-primary);text-decoration:none;}
+@media(max-width:1050px){.discover-review-queue{grid-template-columns:1fr;}}@media(max-width:600px){.discover-review-queue{padding:14px;gap:14px;}.discover-hero h1{font-size:clamp(2rem,8vw,2.65rem);}}

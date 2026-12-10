@@ -1,0 +1,52 @@
+/* Search form. Edit here to change search form. */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-control-border);
+  background: var(--color-surface-alt);
+  padding: 6px 8px 6px 16px;
+  border-radius: var(--radius-md);
+  min-height: 60px;
+}
+.search-bar>.icon {
+  color: var(--color-text-muted);
+}
+.search-bar input {
+  border: 0;
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 15px;
+}
+.search-bar input::placeholder {
+  color: var(--color-text-muted);
+}
+.search-bar input:focus {
+  outline: 0;
+}
+.search-bar:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.search-bar__submit {
+  min-height: 44px;
+}
+.search-bar__hint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 8px;
+}
+@media(max-width:480px) {
+  .search-bar {
+    gap: 7px;
+    padding-left: 10px;
+  }
+  .search-bar input {
+    font-size: 13px;
+  }
+  .search-bar__submit {
+    padding: 8px 10px;
+  }
+}

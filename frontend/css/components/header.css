@@ -1,0 +1,142 @@
+/* Header and navigation. Edit here to change header and navigation. */
+.header {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.header__brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.header__brand img {
+  width: 165px;
+  height: auto;
+}
+.header__brand-dark {
+  display: none;
+}
+:root[data-theme="dark"] .header__brand-light {
+  display: none;
+}
+:root[data-theme="dark"] .header__brand-dark {
+  display: block;
+}
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 72px;
+}
+.header__link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  padding-top: 3px;
+  white-space: nowrap;
+}
+.header__link[aria-current="page"] {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.header__link:hover {
+  text-decoration: none;
+  color: var(--color-primary);
+}
+.header__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header__role {
+  display: grid;
+  gap: 1px;
+}
+.header__role label {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+.header__role select {
+  font-size: 13px;
+  max-width: 175px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-control-border);
+  border-radius: 6px;
+  min-height: 34px;
+  padding: 3px 7px;
+}
+.header__menu {
+  display: none;
+}
+.header__avatar {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+@media(max-width:1100px) {
+  .header {
+    gap: 18px;
+    padding: 0 18px;
+  }
+  .header__nav {
+    gap: 15px;
+  }
+  .header__brand img {
+    width: 145px;
+  }
+}
+@media(max-width:900px) {
+  .header__nav {
+    display: none;
+  }
+  .header__menu {
+    display: inline-flex;
+  }
+  .header {
+    gap: 10px;
+    min-height: 64px;
+  }
+  .header__role select {
+    max-width: 150px;
+  }
+  .header__avatar {
+    display: none;
+  }
+}
+@media(max-width:420px) {
+  .header__brand img {
+    width: 116px;
+  }
+  .header {
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .header__actions {
+    gap: 4px;
+  }
+  .header__role select {
+    max-width: 102px;
+    font-size: 12px;
+  }
+}
+
+/* Keep activity reachable on narrow screens. */
+.header__inbox{white-space:nowrap;color:var(--color-primary);font-weight:600}@media(max-width:540px){.header__actions>a[href="account.html"]{display:none}.header__inbox{font-size:12px}}

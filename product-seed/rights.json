@@ -1,0 +1,10 @@
+{
+  "_meta": {
+    "schemaVersion": "2.0.0",
+    "purpose": "MediaVault initial configuration",
+    "demo": false
+  },
+  "records": [],
+  "withdrawalNotice": "Previously distributed copies cannot automatically be recovered.",
+  "defaultPolicy": "deny-on-missing-or-invalid-rights"
+}

@@ -1,0 +1,12 @@
+// Verify a release inventory before installation. Integrity, not digital signature or provenance.
+import {readFileSync,lstatSync,realpathSync,existsSync,readdirSync,createReadStream} from 'node:fs';
+import {resolve,join,isAbsolute} from 'node:path';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+const safe=p=>typeof p==='string'&&p.length>0&&!isAbsolute(p)&&!p.includes('\\')&&!p.includes(':')&&!p.split('/').some(x=>!x||x==='.'||x==='..');
+export function verifyRelease(folder,{strict=false}={}){folder=realpathSync(folder);const name=existsSync(join(folder,'product-manifest.json'))?'product-manifest.json':'release-manifest.json';const m=JSON.parse(readFileSync(join(folder,name),'utf8'));const p=JSON.parse(readFileSync(join(folder,'package.json'),'utf8'));if(m.format!==1||m.version!==p.version||!Array.isArray(m.files)||!m.files.length)throw Error('Invalid release inventory or version.');const paths=new Set();for(const x of m.files){if(!safe(x.path)||paths.has(x.path)||x.path===name||!Number.isSafeInteger(x.bytes)||x.bytes<0||!/^[a-f0-9]{64}$/.test(x.sha256))throw Error('Invalid release inventory entry.');paths.add(x.path);const target=join(folder,x.path);const st=lstatSync(target);if(!st.isFile()||realpathSync(target)!==target||st.size!==x.bytes||createHash('sha256').update(readFileSync(target)).digest('hex')!==x.sha256)throw Error('Release file verification failed: '+x.path);}
+ if(!paths.has('package.json'))throw Error('Package manifest not inventoried.');
+ if(strict){const walk=(dir,prefix='')=>{for(const n of readdirSync(dir)){const rel=prefix+n,f=join(dir,n),st=lstatSync(f);if(st.isSymbolicLink())throw Error('Unexpected symbolic link.');if(st.isDirectory())walk(f,rel+'/');else if(!st.isFile()||(rel!==name&&!paths.has(rel)))throw Error('Unexpected release file: '+rel);}};walk(folder);}
+ return {status:'verified',edition:name==='product-manifest.json'?'generic-managed':'internal',version:m.version,files:paths.size,strict,note:'Checksum inventory is not a signed release.'};
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{const [folder='.',flag,...extra]=process.argv.slice(2);if(extra.length||(flag&&flag!=='--strict'))throw Error('Usage: node scripts/release-verify.mjs <extracted-release> [--strict]');console.log(JSON.stringify(verifyRelease(resolve(folder),{strict:flag==='--strict'}),null,2));}catch(e){console.error(e.message);process.exitCode=1;}}

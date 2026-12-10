@@ -1,0 +1,86 @@
+{
+  "_meta": {
+    "schemaVersion": "2.0.0",
+    "purpose": "MediaVault initial configuration",
+    "demo": false
+  },
+  "tools": [
+    {
+      "id": "smart-resize",
+      "title": "Smart Resize",
+      "description": "Create an independent resized derivative.",
+      "mode": "prototype"
+    },
+    {
+      "id": "contact-sheets",
+      "title": "Contact Sheets",
+      "description": "Arrange selected previews for review.",
+      "mode": "prototype"
+    },
+    {
+      "id": "caption-assistant",
+      "title": "Caption Assistant",
+      "description": "Draft only from verified metadata.",
+      "mode": "prototype"
+    },
+    {
+      "id": "watermark-manager",
+      "title": "Watermark Manager",
+      "description": "Apply a watermark to a derivative only.",
+      "mode": "prototype"
+    },
+    {
+      "id": "brand-templates",
+      "title": "Brand Templates",
+      "description": "Select approved template references.",
+      "mode": "prototype"
+    },
+    {
+      "id": "media-kits",
+      "title": "Media Kits",
+      "description": "Package authorized assets.",
+      "mode": "prototype"
+    },
+    {
+      "id": "photo-essay",
+      "title": "Photo Essay Builder",
+      "description": "Organize a visual narrative.",
+      "mode": "prototype"
+    },
+    {
+      "id": "export-center",
+      "title": "Export Center",
+      "description": "Select permission-checked export formats.",
+      "mode": "prototype"
+    }
+  ],
+  "exportPresets": [
+    {
+      "id": "original",
+      "label": "Original",
+      "format": "original",
+      "requiresOriginal": true
+    },
+    {
+      "id": "web",
+      "label": "Website",
+      "format": "webp",
+      "width": 1600
+    },
+    {
+      "id": "social",
+      "label": "Social media",
+      "format": "jpeg",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "presentation",
+      "label": "Presentation",
+      "format": "jpeg",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "originalsPolicy": "never overwrite originals"
+}

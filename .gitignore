@@ -1,0 +1,57 @@
+# Local tooling exclusions. Edit here to add machine-specific paths.
+.DS_Store
+Thumbs.db
+.env
+.env.*
+node_modules/
+__pycache__/
+.vscode/.ropeproject/
+# Organizational media and database: do not commit or expose.
+private/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Optional locally installed AI dependencies and model weights
+.ai-venv/
+ai/models/
+
+# Deployment and backup artifacts
+backups/
+*.partial-*
+!.env.local.example
+!deploy/compose.env.example
+
+# Additional security exclusions
+private/
+runtime/
+runtimes/
+storage/
+uploads/
+originals/
+models/
+backups/
+logs/
+secrets/
+credentials/
+node_modules/
+.ai-venv/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.bak
+*.log
+*.zip
+*.pem
+*.key
+*.pfx
+*.p12
+mwa-profile.json
+postgres-binding.json
+registry.json

@@ -1,0 +1,16 @@
+/* Phase 3 refinement: compact navigation, readable controls and resilient layouts. Theme tokens unchanged. */
+.header__account{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header__feedback:empty{display:none}.header__feedback{padding:8px 20px;background:var(--color-surface-alt);color:var(--color-text);font-size:14px}
+.sidebar__group{margin:18px 0}.sidebar__link{padding:8px 10px}.sidebar__workspace{margin-bottom:16px}
+.login-brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.login-brand img{width:min(190px,100%)}
+.login-panel{background:var(--color-surface)}.login-panel input{min-width:0;width:100%}
+.library-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px 0 8px;border-top:1px solid var(--color-border);padding-top:18px}.library-pagination .field{min-width:90px}.library-pagination p{min-width:96px;text-align:center}
+.discover-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.discover-metric{display:grid;gap:3px;padding:16px;border:1px solid var(--color-border);background:var(--color-surface);border-radius:var(--radius-md);color:var(--color-text)}.discover-metric strong{font-size:clamp(1.35rem,2.5vw,2rem);font-variant-numeric:tabular-nums;color:var(--color-primary)}.discover-metric span{font-size:13px;color:var(--color-text-muted)}.discover-metric:hover{border-color:var(--color-primary);text-decoration:none}
+@media(max-width:1150px){.header__nav{gap:12px}.header__account{max-width:95px}.header{gap:12px}.header__actions{gap:6px}}
+@media(max-width:900px){html.navigation-open{overflow:hidden}.header__account{display:none}.header__brand{min-width:0}.header__brand img{max-width:100%;width:145px}.header__actions{min-width:0;gap:4px}.header__logout{padding:8px;white-space:nowrap}.header__inbox{font-size:12px}.header__menu{flex:none}}
+@media(max-width:420px){.header{gap:4px;padding:0 8px}.header__brand img{width:108px}.header__actions{gap:2px}.header__logout{font-size:12px;padding:6px}.header__inbox{font-size:11px}.header__menu,.header__actions .button--icon{width:40px;min-width:40px}.discover-overview{gap:6px}.discover-metric{padding:10px}.discover-metric span{font-size:11px}.login-panel{padding:22px}.library-pagination{gap:8px}.library-gallery--list .asset-card__image{width:88px}}
+@media(max-width:360px){.header__brand img{width:86px}.header__inbox{max-width:60px;white-space:normal}.header__logout{font-size:11px}.discover-overview{grid-template-columns:1fr}.discover-metric{grid-template-columns:auto 1fr;align-items:center;gap:10px}}
+/* The wrapper, not the short-lived nested header, sticks to the viewport. */
+#app-header{position:sticky;top:0;z-index:20}.header{position:static}
+@media(max-width:900px){#app-header{z-index:30}.sidebar{z-index:35}.sidebar-backdrop{z-index:34}}
+.header__feedback{margin:0}.app-main{overflow-wrap:anywhere}.library-card__actions{min-width:0}.library-gallery--list .asset-card__body{min-width:0}

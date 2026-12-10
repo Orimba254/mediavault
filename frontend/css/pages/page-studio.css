@@ -1,0 +1,26 @@
+/* Studio workbench, selection and output presentation. Edit here to change the creative workspace layout. */
+.studio-tools { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
+.studio-tools .button { min-height:44px; }
+.studio-heading { display:grid; gap:6px; margin-bottom:20px; }
+.studio-workbench { display:grid; grid-template-columns:minmax(0, 0.9fr) minmax(0, 1.3fr); align-items:start; gap:24px; }
+.studio-settings { display:grid; gap:16px; }
+.studio-dimensions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.studio-source-list { display:grid; gap:5px; max-height:340px; overflow:auto; padding:4px; }
+.studio-source { display:flex; gap:12px; align-items:center; min-height:52px; padding:10px; border:1px solid var(--color-border); border-radius:var(--radius-md); cursor:pointer; }
+.studio-source:hover { background:var(--color-surface-alt); }
+.studio-source input { flex:none; width:20px; height:20px; accent-color:var(--color-primary); }
+.studio-source span { min-width:0; display:grid; gap:3px; overflow-wrap:anywhere; }
+.studio-source small { color:var(--color-text-muted); }
+.studio-order { display:grid; gap:8px; padding-left:24px; }
+.studio-order li { padding:4px 0; }
+.studio-order li span { margin-right:8px; }
+.studio-order .button { min-width:44px; min-height:44px; margin:3px; }
+.studio-preview-panel { display:grid; gap:16px; }
+.studio-canvas-empty { background:var(--color-surface-alt); min-height:240px; display:grid; place-items:center; border-radius:var(--radius-md); text-align:center; padding:24px; color:var(--color-text-muted); }
+.studio-output { max-height:540px; width:100%; object-fit:contain; background:var(--color-surface-alt); border-radius:var(--radius-sm); }
+.studio-text-output { white-space:pre-wrap; overflow-wrap:anywhere; font-family:var(--font-body); font-size:var(--text-sm); background:var(--color-surface-alt); padding:16px; border-radius:var(--radius-md); max-height:480px; overflow:auto; }
+.studio-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.studio-actions .button { min-height:44px; }
+.studio-history { display:grid; gap:10px; max-height:340px; overflow:auto; }
+.studio-history__row { border-top:1px solid var(--color-border); padding:12px 0; overflow-wrap:anywhere; }
+@media (max-width:1100px) { .studio-workbench { grid-template-columns:minmax(0,1fr); } }

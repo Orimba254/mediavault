@@ -1,0 +1,26 @@
+/* Mobile-first Field page. Edit here to adjust capture layout, queue cards and device status. */
+.field-page{display:grid;gap:24px;align-items:start;margin-block:24px}
+.field-status{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-alt);margin-top:20px}
+.field-status__value{font-size:18px;font-weight:700;margin-block:4px}
+.field-page__capture,.field-page__queue{min-width:0;display:grid;gap:16px}
+.field-capture{display:grid;gap:14px}
+.field-capture__step{display:flex;align-items:center;gap:10px;margin-top:12px}
+.field-capture__step h3{margin:0;font-size:16px}
+.field-capture__number{display:grid;place-items:center;min-width:32px;height:32px;border:1px solid var(--color-border);border-radius:50%;color:var(--color-primary);font-weight:700;font-size:13px}
+.field-capture__label input,.field-capture__label select,.field-capture__label textarea{min-width:0;max-width:100%;font-size:16px}
+.field-capture__label>span{font-size:13px;font-weight:650}
+.field-capture__label textarea{width:100%;padding:12px;border:1px solid var(--color-control-border);border-radius:6px;background:var(--color-surface);color:var(--color-text);resize:vertical}
+.field-capture__grid{display:grid;gap:12px}
+.field-capture__check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px}
+.field-capture__check input{width:20px;height:20px;flex:none;accent-color:var(--color-primary)}
+.field-capture__feedback,.field-queue__error{overflow-wrap:anywhere}
+.field-queue{display:grid;gap:12px}
+.field-queue__card,.field-queue__empty{display:grid;gap:8px;border:1px solid var(--color-border);border-radius:8px;padding:16px;background:var(--color-surface);overflow-wrap:anywhere}
+.field-queue__header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:8px}
+.field-queue__header h3{font-size:15px;margin:0}
+.field-queue__status{font-size:12px;font-weight:650;border:1px solid var(--color-border);padding:4px 8px;border-radius:4px}
+.field-queue__status[data-status="mock-synced"]{color:var(--color-success)}
+.field-queue__status[data-status="failed"],.field-queue__error{color:var(--color-danger)}
+@media(min-width:620px){.field-capture__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1240px){.field-page{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.field-capture button,.field-status .button-group,.field-page__queue>.button-group{width:100%}.field-status .button-group>.button,.field-page__queue>.button-group>.button{flex:1}}

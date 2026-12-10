@@ -1,0 +1,11 @@
+# Allowlist prevents organization media, credentials, model weights and runtime entering build context.
+**
+!Dockerfile
+!package.json
+!server/
+!server/**
+!frontend/
+!frontend/**
+!scripts/
+!scripts/backup.mjs
+!scripts/reset-admin.mjs

@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "schemaVersion": "2.0.0",
+    "purpose": "MediaVault initial configuration",
+    "demo": false
+  },
+  "portals": [
+    {
+      "id": "portal-staff",
+      "organizationId": "org-template",
+      "audience": "staff",
+      "label": "Staff portal",
+      "roleIds": [
+        "admin",
+        "communications-manager",
+        "staff"
+      ],
+      "collectionIds": [
+        "col-archive",
+        "col-unassigned",
+        "col-public",
+        "col-partner",
+        "col-donor"
+      ],
+      "requiredPermission": "internal",
+      "demo": false
+    },
+    {
+      "id": "portal-partner",
+      "organizationId": "org-template",
+      "audience": "partner",
+      "label": "Partner portal",
+      "roleIds": [
+        "partner"
+      ],
+      "collectionIds": [
+        "col-partner"
+      ],
+      "requiredPermission": "partnerDistribution",
+      "demo": false
+    },
+    {
+      "id": "portal-donor",
+      "organizationId": "org-template",
+      "audience": "donor",
+      "label": "Donor portal",
+      "roleIds": [
+        "donor"
+      ],
+      "collectionIds": [
+        "col-donor"
+      ],
+      "requiredPermission": "donorDistribution",
+      "demo": false
+    },
+    {
+      "id": "portal-public",
+      "organizationId": "org-template",
+      "audience": "public",
+      "label": "Public portal",
+      "roleIds": [
+        "public"
+      ],
+      "collectionIds": [
+        "col-public"
+      ],
+      "requiredPermission": "website",
+      "demo": false
+    }
+  ]
+}

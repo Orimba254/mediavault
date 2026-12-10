@@ -1,0 +1,3 @@
+/* Rights page. Edit here to change page-specific review spacing. */
+#main-content > .review-grid, #main-content > .review-metrics {margin-block: 16px;}
+#main-content > .filter-row {margin-block: 16px;}

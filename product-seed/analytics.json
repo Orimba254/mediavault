@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "schemaVersion": "2.0.0",
+    "demo": false
+  },
+  "metrics": {
+    "totalAssets": 0,
+    "monthlyDownloads": 0,
+    "activeUsers": 0,
+    "metadataCompletenessPercent": 0
+  },
+  "monthlyDownloads": [],
+  "downloadsByTheme": [],
+  "documentationGaps": []
+}

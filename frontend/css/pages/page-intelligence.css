@@ -1,0 +1,10 @@
+/* Intelligence page. Edit here to change page-specific review spacing. */
+#main-content > .review-grid, #main-content > .review-metrics {margin-block: 16px;}
+#main-content > .filter-row {margin-block: 16px;}
+
+.intelligence-tools{margin-block:24px;max-width:1100px;}
+.intelligence-capabilities{display:flex;flex-wrap:wrap;gap:8px;}
+.intelligence-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;font:inherit;line-height:1.55;}
+
+/* Durable job list */
+.ai-job-row{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--color-border);overflow-wrap:anywhere}.ai-job-row p{margin:.25rem 0}.ai-job-row .button-group{flex-shrink:0}@media(max-width:600px){.ai-job-row{flex-direction:column}}

@@ -1,0 +1,26 @@
+/* Accessible dialogs. Edit here to change accessible dialogs. */
+dialog {
+  max-width: min(520px,calc(100vw - 32px));
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-float);
+}
+dialog::backdrop {
+  background: #00000099;
+}
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.modal__body {
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+}
+.modal--wide { max-width:min(760px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; }

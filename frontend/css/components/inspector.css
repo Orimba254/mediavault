@@ -1,0 +1,23 @@
+/* Asset inspector and review components. Edit here to change review forms, status lists and history. */
+.inspector-details {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 16px;margin:16px 0;}
+.inspector-details dt {color:var(--color-text-muted);font-size:13px;}
+.inspector-details dd {margin:0;overflow-wrap:anywhere;font-size:13px;}
+.inspector-field {margin-block:8px;}
+.inspector-field>span {font-size:13px;font-weight:650;}
+.inspector-field textarea {width:100%;padding:10px 12px;border:1px solid var(--color-control-border);border-radius:var(--radius-sm);background:var(--color-surface);color:var(--color-text);resize:vertical;}
+.inspector-check {display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;}
+.inspector-check input {width:18px;height:18px;accent-color:var(--color-primary);}
+.review-form fieldset {border:1px solid var(--color-border);border-radius:var(--radius-md);padding:12px;min-width:0;}
+.review-form legend {font-weight:650;padding:0 5px;}
+.review-item {border:1px solid var(--color-border);padding:14px;border-radius:var(--radius-md);display:grid;gap:12px;min-width:0;}
+.review-item__header {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.review-item__value {color:var(--color-text)!important;font-weight:600;overflow-wrap:anywhere;}
+.review-tags {display:flex;flex-wrap:wrap;gap:6px;}
+.permission-list,.history-list {list-style:none;padding:0;margin:12px 0;}
+.permission-list li {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-border);font-size:13px;}
+.history-list li {padding:12px 0;border-bottom:1px solid var(--color-border);overflow-wrap:anywhere;}
+.review-warning {color:var(--color-danger)!important;font-size:13px;font-weight:600;}
+.review-feedback {color:var(--color-primary);font-size:14px;}
+.review-feedback:empty {display:none;}
+.review-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;}
+.review-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;}

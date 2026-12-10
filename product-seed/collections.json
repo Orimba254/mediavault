@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "schemaVersion": "2.0.0",
+    "purpose": "MediaVault initial configuration",
+    "demo": false
+  },
+  "collections": [
+    {
+      "id": "col-archive",
+      "title": "Media archive",
+      "parentId": null,
+      "description": "",
+      "coverAssetId": null,
+      "featured": false,
+      "organizationId": "org-template",
+      "demo": false
+    },
+    {
+      "id": "col-unassigned",
+      "title": "Unassigned",
+      "parentId": "col-archive",
+      "description": "",
+      "coverAssetId": null,
+      "featured": false,
+      "organizationId": "org-template",
+      "demo": false
+    },
+    {
+      "id": "col-public",
+      "title": "Public media",
+      "parentId": null,
+      "description": "",
+      "coverAssetId": null,
+      "featured": false,
+      "organizationId": "org-template",
+      "demo": false
+    },
+    {
+      "id": "col-partner",
+      "title": "Partner media",
+      "parentId": null,
+      "description": "",
+      "coverAssetId": null,
+      "featured": false,
+      "organizationId": "org-template",
+      "demo": false
+    },
+    {
+      "id": "col-donor",
+      "title": "Donor media",
+      "parentId": null,
+      "description": "",
+      "coverAssetId": null,
+      "featured": false,
+      "organizationId": "org-template",
+      "demo": false
+    }
+  ]
+}

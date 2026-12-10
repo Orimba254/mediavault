@@ -1,0 +1,13 @@
+/* Chart foundation. Edit here to change chart foundation. */
+.chart {
+  width: 100%;
+  max-width: 720px;
+  color: var(--color-text);
+}
+.chart__bar {
+  fill: var(--color-primary);
+}
+.chart__label {
+  fill: var(--color-text);
+  font-size: 12px;
+}

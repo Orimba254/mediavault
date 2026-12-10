@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "schemaVersion": "2.0.0",
+    "purpose": "MediaVault initial configuration",
+    "demo": false
+  },
+  "programmes": [
+    "General"
+  ],
+  "countries": [
+    "Unassigned"
+  ],
+  "counties": [
+    "Unassigned"
+  ],
+  "thematicAreas": [
+    "Events",
+    "People",
+    "Brand resources",
+    "General"
+  ],
+  "interventions": [],
+  "assetTypes": [
+    {
+      "id": "photo",
+      "label": "Photos"
+    },
+    {
+      "id": "video",
+      "label": "Videos"
+    },
+    {
+      "id": "document",
+      "label": "Documents"
+    },
+    {
+      "id": "brand-asset",
+      "label": "Brand assets"
+    }
+  ],
+  "consentStatuses": [
+    "unknown",
+    "pending",
+    "approved",
+    "withdrawn",
+    "not-applicable"
+  ],
+  "suggestionStatuses": [
+    "suggested",
+    "accepted",
+    "rejected"
+  ],
+  "permissionKeys": [
+    "internal",
+    "website",
+    "social",
+    "thirdPartyCommercial",
+    "donorDistribution",
+    "partnerDistribution"
+  ],
+  "audiences": [
+    "staff",
+    "partner",
+    "donor",
+    "public"
+  ],
+  "storageProviders": [
+    "local-private",
+    "sharepoint",
+    "s3-compatible",
+    "azure-blob",
+    "hybrid"
+  ]
+}

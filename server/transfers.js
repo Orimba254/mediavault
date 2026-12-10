@@ -1,0 +1,28 @@
+// Private resumable uploads. Fixed chunks are atomically installed; normal intake remains authoritative.
+import {createHash,randomUUID} from 'node:crypto';
+import {mkdirSync,readdirSync,readFileSync,writeFileSync,renameSync,rmSync,lstatSync,existsSync} from 'node:fs';
+import {join,basename} from 'node:path';
+import {formatFor,maxBytes} from './media-processing.js';
+export const chunkBytes=2*1024*1024;
+const capacity=200*1024*1024, limit=20, sha=b=>createHash('sha256').update(b).digest('hex');
+const fail=(message,status=400)=>{throw Object.assign(Error(message),{status});};
+const validId=id=>typeof id==='string'&&/^[a-f0-9-]{36}$/.test(id);
+export function openTransfers(storage,getData,ingestion,tenant=null){const root=join(storage,'transfers');mkdirSync(root,{recursive:true,mode:0o700});
+ if(lstatSync(root).isSymbolicLink())throw Error('Invalid transfer storage.');
+ // Under the existing runtime lock, remove only uncommitted staging artifacts left by interrupted writes.
+ for(const e of readdirSync(root,{withFileTypes:true})){if(e.isDirectory()&&/^\.new-[a-f0-9-]{36}$/.test(e.name))rmSync(join(root,e.name),{recursive:true,force:true});else if(e.isDirectory()&&validId(e.name))for(const f of readdirSync(join(root,e.name),{withFileTypes:true}))if(f.isFile()&&/^[a-f0-9-]{36}\.tmp$/.test(f.name))rmSync(join(root,e.name,f.name),{force:true});}
+ function folder(id){if(!validId(id))fail('Transfer unavailable.',404);return join(root,id);}
+ function manifest(id){const dir=folder(id);if(!existsSync(dir)||!lstatSync(dir).isDirectory()||lstatSync(dir).isSymbolicLink())fail('Transfer unavailable.',404);const p=join(dir,'manifest.json');if(!existsSync(p)||!lstatSync(p).isFile()||lstatSync(p).isSymbolicLink())fail('Transfer unavailable.',404);const m=JSON.parse(readFileSync(p,'utf8'));if(m.id!==id||!Number.isSafeInteger(m.size)||m.size<1||m.size>maxBytes||!(/^[a-f0-9]{64}$/).test(m.checksum))fail('Invalid private transfer record.');return m;}
+ function offset(m){let n=0;while(n<m.size){const p=join(folder(m.id),`${n}.part`);if(!existsSync(p))break;const s=lstatSync(p);if(!s.isFile()||s.isSymbolicLink()||s.size!==Math.min(chunkBytes,m.size-n))fail('Transfer chunk is damaged. Discard and restart.');n+=s.size;}return n;}
+ function all(){return readdirSync(root,{withFileTypes:true}).filter(e=>e.isDirectory()&&validId(e.name)).map(e=>manifest(e.name));}
+ function view(m){const {id,filename,county,title,size,checksum,createdAt}=m;return {id,filename,county,title,size,checksum,createdAt,offset:offset(m),chunkBytes};}
+ function owned(user,id){const m=manifest(id);if(m.owner!==user.id||m.organizationId!==user.organizationId)fail('Transfer unavailable.',404);return m;}
+ function list(user){return all().filter(m=>m.owner===user.id&&m.organizationId===user.organizationId).map(view);}
+ function start(user,p){const filename=basename(String(p.filename||'').replace(/\\/g,'/')).slice(0,160),county=p.county,title=String(p.title||'').trim().slice(0,120),size=p.size,checksum=p.checksum;formatFor(filename);if(!title||!getData().taxonomy.counties.includes(county)||!Number.isSafeInteger(size)||size<1||size>maxBytes||typeof checksum!=='string'||!(/^[a-f0-9]{64}$/).test(checksum))fail('Provide valid media metadata, length and SHA-256.');const rows=all(),old=rows.find(m=>m.owner===user.id&&m.organizationId===user.organizationId&&m.checksum===checksum&&m.size===size&&m.filename===filename&&m.county===county&&m.title===title);if(old)return view(old);if(rows.length>=limit||rows.reduce((n,m)=>n+m.size,0)+size>capacity)fail('Transfer capacity reached. Complete or discard existing transfers.',409);if(tenant){const used=getData().assets.assets.reduce((n,a)=>n+(a.technicalMetadata.sizeBytes||0),0)+ingestion.list({...user,roleId:'admin'}).filter(j=>['queued','processing','failed','quarantined'].includes(j.status)).reduce((n,j)=>n+j.sizeBytes,0);if(used+rows.reduce((n,m)=>n+m.size,0)+size>tenant.maxOriginalBytes)fail('Organization original-media quota reached.',409);}
+ const m={id:randomUUID(),owner:user.id,organizationId:user.organizationId,filename,county,title,size,checksum,createdAt:new Date().toISOString()};const dir=folder(m.id),temp=join(root,'.new-'+m.id);mkdirSync(temp,{mode:0o700});try{writeFileSync(join(temp,'manifest.json'),JSON.stringify(m),{flag:'wx',mode:0o600});renameSync(temp,dir);}finally{rmSync(temp,{recursive:true,force:true});}return view(m);}
+ function chunk(user,id,at,bytes){const m=owned(user,id),n=offset(m);if(!Number.isSafeInteger(at)||at!==n||n>=m.size)fail('Transfer offset changed. Refresh before retrying.',409);if(bytes.length!==Math.min(chunkBytes,m.size-n))fail('Incorrect chunk length.');const dir=folder(id),temp=join(dir,randomUUID()+'.tmp');try{writeFileSync(temp,bytes,{flag:'wx',mode:0o600});renameSync(temp,join(dir,`${n}.part`));}finally{rmSync(temp,{force:true});}return view(m);}
+ function finish(user,id){const m=owned(user,id);if(offset(m)!==m.size)fail('Transfer incomplete.',409);const chunks=[];for(let i=0;i<m.size;i+=chunkBytes)chunks.push(readFileSync(join(folder(id),`${i}.part`)));const bytes=Buffer.concat(chunks);if(sha(bytes)!==m.checksum)fail('Transfer checksum mismatch. Discard and reselect the file.',409);const job=ingestion.stage(user,bytes,m.filename,m.county,m.title,m.id);rmSync(folder(id),{recursive:true,force:true});return {id:job.id,status:job.status};}
+ function discard(user,id){owned(user,id);rmSync(folder(id),{recursive:true,force:true});return {ok:true};}
+ function summary(){const rows=all();return {active:rows.length,reservedBytes:rows.reduce((n,m)=>n+m.size,0),receivedBytes:rows.reduce((n,m)=>n+offset(m),0),maxReservedBytes:capacity,maxActive:limit,chunkBytes};}
+ return {list,start,chunk,finish,discard,summary};
+}

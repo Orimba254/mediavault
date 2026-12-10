@@ -1,0 +1,25 @@
+{
+  "name": "mediavault-product",
+  "version": "0.5.4",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "backup": "node scripts/backup.mjs",
+    "ai:check": "node scripts/check-ai.mjs",
+    "db:check": "node scripts/postgres-tools.mjs check",
+    "db:migrate": "node scripts/postgres-tools.mjs migrate",
+    "db:backup": "node scripts/postgres-tools.mjs backup",
+    "admin:reset": "node scripts/reset-admin.mjs",
+    "tenant": "node scripts/tenant-tools.mjs",
+    "backup:secure": "node scripts/encrypted-backup.mjs",
+    "acceptance:audit": "node scripts/archive-audit.mjs",
+    "release:verify": "node scripts/release-verify.mjs",
+    "start": "node scripts/tenant-tools.mjs list"
+  },
+  "dependencies": {
+    "pg": "8.16.3"
+  }
+}

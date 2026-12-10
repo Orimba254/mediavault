@@ -1,0 +1,11 @@
+/* Footer. Edit here to change footer. */
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}

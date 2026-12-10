@@ -1,0 +1,9 @@
+# Optional CPU model dependencies; install into a dedicated Python 3.11/3.12 environment.
+# Choose a compatible supported PyTorch/torchvision build for your computer first.
+open_clip_torch>=3.0,<4
+faster-whisper==1.2.1
+huggingface_hub>=0.30,<2
+Pillow>=10,<13
+
+# Faster Whisper 1.2.1 uses metadata_errors; PyAV 19 removes it.
+av==18.0.0

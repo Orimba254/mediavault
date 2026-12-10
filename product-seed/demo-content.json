@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "schemaVersion": "2.0.0",
+    "purpose": "MediaVault initial configuration",
+    "demo": false
+  },
+  "product": {
+    "name": "MediaVault",
+    "wordmark": "mediaVault.",
+    "tagline": "Digital Asset Management for Organizations Making a Difference.",
+    "slogan": "Every Asset. Every Story."
+  },
+  "discover": {
+    "headline": "Your organization’s visual archive.",
+    "subline": "Discover and manage your authorized media.",
+    "searchPlaceholder": "Search your entire media library...",
+    "heroPath": null,
+    "featuredCollectionIds": [],
+    "recentlyAddedLimit": 8
+  },
+  "labels": {
+    "aiNotice": "Suggested — Awaiting human verification of location, program context and publication rights.",
+    "rightsNotice": "Copies already distributed externally cannot automatically be recovered."
+  }
+}

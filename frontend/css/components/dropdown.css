@@ -1,0 +1,11 @@
+/* Menu foundation. Edit here to change menu foundation. */
+.dropdown {
+  position: relative;
+}
+.dropdown__menu {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-float);
+  border-radius: 8px;
+  padding: 8px;
+}

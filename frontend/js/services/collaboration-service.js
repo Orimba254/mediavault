@@ -1,0 +1,2 @@
+// Connected collaboration API client. Edit here to add asynchronous collaboration operations.
+export async function collaborationRequest(path='',payload){const r=await fetch('/api/collaboration'+path,{cache:'no-store',...(payload===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})});if(r.status===401){location.replace('/login.html');throw Error('Sign in again.');}const d=await r.json();if(!r.ok)throw Error(d.message||'Unable to complete request.');return d;}

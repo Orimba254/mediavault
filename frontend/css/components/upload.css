@@ -1,0 +1,13 @@
+/* Upload zone foundation. Edit here to change upload zone foundation. */
+.upload-zone {
+  padding: 32px;
+  border: 1px dashed var(--color-control-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background: var(--color-surface-alt);
+}
+.upload-zone { display:grid; justify-items:center; gap:10px; }
+.upload-zone--active { border-color:var(--color-primary); outline:2px solid var(--color-primary); }
+.upload-zone input { max-width:100%; }
+.upload-zone__file { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow-wrap:anywhere; }
+.upload-zone__file>div { min-width:0; }
