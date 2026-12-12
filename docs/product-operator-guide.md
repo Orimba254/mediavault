@@ -1,4 +1,4 @@
-# MediaVault 0.4.8 — managed local product evaluation
+# MediaVault 0.5.6 — managed local product evaluation
 
 This generic distribution is a clean local evaluation build. It contains code, product identity assets and blank organization templates only, not customer photographs, runtime databases, accounts, private configurations or MWA operational documentation. The manifest lists source file SHA-256 checksums; it is an integrity inventory, not a signed attestation. Do not publish or sell this build until intellectual-property, brand, dependency/model licensing, data protection, security and operational approvals have been obtained.
 
@@ -42,3 +42,12 @@ The Archive integrity module provides a page-sized (ten assets) checksum check a
 ## 0.5.4 communications request register
 
 Eligible internal staff can create content requests and view their own or assigned requests. Admins and communications managers assign work, link reviewable assets, independently review submissions and record manual deliveries only when linked media have current usage rights and verified metadata. Requests do not grant media access, approve consent or send files. Briefs and decision notes are shared with request participants and managers; do not include confidential consent evidence. Starter excludes advanced workflows, including this register. The bounded pilot register allows 500 requests, ten linked assets and 100 history entries per request; the picker shows up to 200 reviewable assets. Existing local operator-managed tenancy and generic distribution boundaries are unchanged. Institutional Compose rehearsal is an internal-release-only utility; the managed product remains local isolated instances.
+
+
+## 0.5.6 security and catalog performance
+
+Archive integrity now displays a point-in-time compliance overview for administrators and communications managers. Counts cover missing rights, metadata pending, current approved consents or subject records expiring within 30 days, legal/safeguarding holds and retention review dates. Review dates use UTC. Counts overlap; no policy compliance certification, disposal, consent approval or reminders are implied. Use the existing Rights center to make an authorized human decision. Administrators can revoke another local account's current sessions from Users, with explicit confirmation and audit attribution. Revocation does not disable the account or revoke its external identity-provider sessions. Change compromised passwords and disable affected accounts as appropriate. Self-service password changes reject reusing the current password.
+
+The catalog, role projection and archive inventory use a fresh request-local rights index, not a persistent consent cache. Intake reuses one state snapshot for synchronous admission checks. The current JSON state and PostgreSQL projection rebuild remain single-writer and whole-state operations; this is not a high-volume multi-writer ingestion redesign.
+
+`npm run test:product` executes four synthetic tests, including an isolated HTTP tenant; `npm run benchmark:catalog` measures 1,000, 5,000 and 10,000 synthetic records with in-memory SQLite. The GitHub Actions workflow runs both on Windows and Ubuntu without private media, external credentials, dependency installation or model downloads. This is a limited CI gate, not the internal regression suite or a production load test. Generate and review `package-lock.json` with `npm install --package-lock-only --ignore-scripts` before committing it; use `npm ci` for dependency installation afterward. The release inventory describes the extracted ZIP, not a changing Git checkout; verify before importing changes into Git. Never push internal MWA source, seeds, backups or runtime configuration.

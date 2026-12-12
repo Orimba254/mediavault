@@ -1,5 +1,5 @@
 // Derived relational catalog. The application state and live rights checks remain authoritative.
-import {canList,statusFor} from '../frontend/js/services/rights-service.js';
+import {canList,statusFor,indexRights} from '../frontend/js/services/rights-service.js';
 import {libraryPage} from '../frontend/js/services/library-navigation.js';
 export function searchable(a,draft=false){return [a.title,a.type,a.county,a.programme,a.thematicArea,a.intervention,a.description,a.credit,a.technicalMetadata?.originalFilename,a.technicalMetadata?.filename,...(draft?(a.draftMetadata?.tags??[]):[]),...(a.verifiedMetadata?.tags??[])].filter(Boolean).join(' ').toLowerCase();}
 export function initCatalog(db){db.exec(`CREATE TABLE IF NOT EXISTS catalog_index(id TEXT PRIMARY KEY, organization_id TEXT NOT NULL, title TEXT NOT NULL, created_at TEXT NOT NULL, county TEXT NOT NULL, type TEXT NOT NULL, theme TEXT NOT NULL, search_public TEXT NOT NULL, search_private TEXT NOT NULL); CREATE INDEX IF NOT EXISTS catalog_county_type ON catalog_index(organization_id,county,type); CREATE INDEX IF NOT EXISTS catalog_theme ON catalog_index(organization_id,theme); CREATE INDEX IF NOT EXISTS catalog_recent ON catalog_index(organization_id,created_at,id); CREATE INDEX IF NOT EXISTS catalog_title ON catalog_index(organization_id,title COLLATE NOCASE,id);`);}
@@ -11,8 +11,8 @@ export function catalogQuery(db,d,role,p={}){
  if(!['','words'].includes(f.searchMode)||!['','recent','oldest','title'].includes(f.sort))throw invalid();
  if(p.favorites!==undefined&&typeof p.favorites!=='boolean')throw invalid();
  const fav=p.favoriteIds??[];if(!Array.isArray(fav)||fav.length>5000||!fav.every(v=>typeof v==='string'&&v.length<=120))throw invalid();
- const favorites=new Set(fav);const now=Date.now();const visible=d.assets.assets.filter(a=>canList(a,d,role,now));
- const eligible=visible.filter(a=>(!f.collection||a.collections.includes(f.collection))&&(!f.status||statusFor(a,d,now)===f.status)&&(!p.favorites||favorites.has(a.id)));
+ const favorites=new Set(fav);const now=Date.now(),rightsIndex=indexRights(d);const visible=d.assets.assets.filter(a=>canList(a,d,role,now,rightsIndex));
+ const eligible=visible.filter(a=>(!f.collection||a.collections.includes(f.collection))&&(!f.status||statusFor(a,d,now,rightsIndex)===f.status)&&(!p.favorites||favorites.has(a.id)));
  // Intersect with the live, projected authorized set before counting or searching. Never trust client IDs.
  const where=['organization_id = ?','id IN (SELECT value FROM json_each(?))'];const args=[d['users-roles'].organizations[0].id,JSON.stringify(eligible.map(a=>a.id))];
  for(const [k,column] of [['county','county'],['type','type'],['theme','theme']])if(f[k]){where.push(column+' = ?');args.push(f[k]);}

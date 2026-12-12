@@ -22,6 +22,59 @@ backups/
 !.env.local.example
 !deploy/compose.env.example
 
+# Additional repository safeguards
+runtime/
+runtimes/
+originals/
+models/
+secrets/
+credentials/
+logs/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.pem
+*.key
+*.pfx
+*.p12
+*.bak
+*.zip
+*.log
+mwa-profile.json
+postgres-binding.json
+registry.json
+storage/
+uploads/
+!.env.example
+
+# Previous repository security rules
+# Local tooling exclusions. Edit here to add machine-specific paths.
+.DS_Store
+Thumbs.db
+.env
+.env.*
+node_modules/
+__pycache__/
+.vscode/.ropeproject/
+# Organizational media and database: do not commit or expose.
+private/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Optional locally installed AI dependencies and model weights
+.ai-venv/
+ai/models/
+
+# Deployment and backup artifacts
+backups/
+*.partial-*
+!.env.local.example
+!deploy/compose.env.example
+
 # Additional security exclusions
 private/
 runtime/

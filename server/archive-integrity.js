@@ -4,7 +4,7 @@ import {createReadStream} from 'node:fs';
 import {lstat,realpath} from 'node:fs/promises';
 import {join,resolve,dirname,relative} from 'node:path';
 import {originalKey} from './media-processing.js';
-import {statusFor,canReviewPreview} from '../frontend/js/services/rights-service.js';
+import {statusFor,canReviewPreview,indexRights} from '../frontend/js/services/rights-service.js';
 const limit=10;
 const validId=id=>typeof id==='string'&&/^[a-z0-9-]+$/.test(id);
 const fail=(message,status=400)=>Object.assign(Error(message),{status});
@@ -12,7 +12,8 @@ export function archivePage(data,user,role,page=1,filter='all'){
  if(!['admin','communications-manager'].includes(user.roleId))throw fail('Archive management access required.',403);
  if(!Number.isSafeInteger(page)||page<1||!['all','metadata','consent','unavailable'].includes(filter))throw fail('Invalid archive filters.');
  const all=data.assets.assets.filter(a=>a.organizationId===user.organizationId&&validId(a.id));
- const row=a=>({id:a.id,title:a.title,county:a.county,storedAvailable:Boolean(a.storage?.originalAvailable),metadata:a.verifiedMetadata?.status||'pending',consent:statusFor(a,data),reviewable:canReviewPreview(a,data,role)});
+ const rightsIndex=indexRights(data),now=Date.now();
+ const row=a=>({id:a.id,title:a.title,county:a.county,storedAvailable:Boolean(a.storage?.originalAvailable),metadata:a.verifiedMetadata?.status||'pending',consent:statusFor(a,data,now,rightsIndex),reviewable:canReviewPreview(a,data,role,now,rightsIndex)});
  const rows=all.map(row),filtered=rows.filter(a=>filter==='all'||filter==='metadata'&&a.metadata!=='verified'||filter==='consent'&&['Pending','Unknown'].includes(a.consent)||filter==='unavailable'&&!a.storedAvailable);
  const pages=Math.max(1,Math.ceil(filtered.length/limit));page=Math.min(page,pages);
  return {revision:data.reviewRevision,total:rows.length,metadataPending:rows.filter(a=>a.metadata!=='verified').length,consentPending:rows.filter(a=>['Pending','Unknown'].includes(a.consent)).length,storedUnavailable:rows.filter(a=>!a.storedAvailable).length,page,pages,filtered:filtered.length,rows:filtered.slice((page-1)*limit,page*limit),history:(data.archiveIntegrityHistory||[]).filter(h=>h.organizationId===user.organizationId).slice(-20).reverse()};
