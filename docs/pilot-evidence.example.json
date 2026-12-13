@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "version": "0.5.8",
+  "expectedAssets": 0,
+  "expectedOriginalBytes": 0,
+  "backupManifestSha256": "",
+  "gates": {
+    "windowsRegression": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "liveDatabase": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "browserAcceptance": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "actualRecovery": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "encryptedOffDeviceBackup": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "credentialRotation": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "rightsAndMetadataReview": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "safeguardingAndRetention": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "deploymentAndScanner": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "securityAssessment": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "representativeLoad": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "staffTraining": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "ipAndLicensing": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    },
+    "institutionalAuthorization": {
+      "status": "pending",
+      "reviewedOn": "",
+      "reference": ""
+    }
+  }
+}

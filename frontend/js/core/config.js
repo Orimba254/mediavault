@@ -26,8 +26,9 @@ export const config = Object.freeze({
     { id: "users", label: "Users", icon: "workspaces", href: "users.html" },
     { id: "collaboration", label: "Collaboration", icon: "workspaces", href: "collaboration.html" },
     { id: "organization", label: "Organization", icon: "workspaces", href: "organization.html" },
-    { id: "account", label: "My account", icon: "shield", href: "account.html" }
+    { id: "account", label: "My account", icon: "shield", href: "account.html" },
+    { id: "help", label: "Help & training", icon: "info", href: "help.html" }
   ],
   brand: { light: "assets/brand/mediavault-horizontal.png", dark: "assets/brand/mediavault-horizontal-dark.png", original: "assets/brand/mediavault-original.webp", symbol: "assets/brand/mediavault-symbol.png" },
-  batchLabel: "Connected edition · 0.5.6", notices: { demo: "Private media archive", role: "Private archive" }
+  batchLabel: "Connected edition · 0.5.8", notices: { demo: "Private media archive", role: "Private archive" }
 });

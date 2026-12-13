@@ -12,12 +12,16 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --version
-      - run: node --test tests/product-safe.test.mjs
-      - run: node scripts/benchmark-catalog.mjs
+      - run: npm ci --ignore-scripts
+      - run: npm run test:product
+      - run: npm run benchmark:catalog
+      - run: npm run release:build -- "${{ runner.temp }}/mediavault-release"
+      - run: node scripts/release-verify.mjs "${{ runner.temp }}/mediavault-release" --strict

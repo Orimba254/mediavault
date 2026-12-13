@@ -108,3 +108,8 @@ node_modules/
 mwa-profile.json
 postgres-binding.json
 registry.json
+
+# Private acceptance evidence and release output
+*.sqlite-*
+pilot-evidence.local.json
+release-output/

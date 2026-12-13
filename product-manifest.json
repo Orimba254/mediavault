@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": "0.5.6",
+  "version": "0.5.8",
   "files": [
     {
       "path": ".dockerignore",
@@ -9,13 +9,13 @@
     },
     {
       "path": ".github/workflows/product-ci.yml",
-      "bytes": 575,
-      "sha256": "0f931f4e0a9820811abb4d046034c485fe0a4d667cc4f697ab69b9529b0a8484"
+      "bytes": 779,
+      "sha256": "c84012b8f71e91ab5e9ff49830d1493315f5d0ffa2a1c8c63155745be62db92b"
     },
     {
       "path": ".gitignore",
-      "bytes": 735,
-      "sha256": "1be764c68b97d9a3ec2d7526f7c2559c6d8449a2369ac67494f81cfb9adcb1f9"
+      "bytes": 838,
+      "sha256": "aa2eac5855a7b63ce8ecd32c62fc1ad3576700be4b42162e5e52a7d30cc3e729"
     },
     {
       "path": "ai/check-models.py",
@@ -38,9 +38,24 @@
       "sha256": "caaa12b3d9968081c236a73cb60ca617c3dabb4fea61dc154bada4aa72ae96a5"
     },
     {
+      "path": "docs/pilot-acceptance-guide.md",
+      "bytes": 5022,
+      "sha256": "e701452f1cad8c83ab1d6c34a878f539932691201e83d123b11af7fa58990b73"
+    },
+    {
+      "path": "docs/pilot-evidence.example.json",
+      "bytes": 1658,
+      "sha256": "779cf212ea16cf57ce1ba149dec9046e4d1bab7ec2581953f303a0a92d650998"
+    },
+    {
       "path": "docs/product-operator-guide.md",
-      "bytes": 10048,
-      "sha256": "135ae0286a066879dffb1f3b54e2a8b9f0665d924149b42418d1bc595c852680"
+      "bytes": 10763,
+      "sha256": "433b388dce7d1631e5e8e182d016935a12588742a1672e8ff33158fba0d4fb5f"
+    },
+    {
+      "path": "docs/user-training.md",
+      "bytes": 2986,
+      "sha256": "57eeac28eebf59995033a4316d67dd4aedb9bf17252f7d521354232cf92f664c"
     },
     {
       "path": "frontend/account.html",
@@ -333,6 +348,11 @@
       "sha256": "1270b0571ed3e3c2608cb409d5ee109b22ccb1c36dc0e6f8ad01d1e6d38b976d"
     },
     {
+      "path": "frontend/help.html",
+      "bytes": 1287,
+      "sha256": "5f1e68c53065aff9578a4d81153e61daad006a7ffd5a21eab90300606cffc5b8"
+    },
+    {
       "path": "frontend/index.html",
       "bytes": 1338,
       "sha256": "7a3e23644650e83c5d77a2e4e0848dc89fffa3ace2bcf5dda0fa1792311f370b"
@@ -484,8 +504,8 @@
     },
     {
       "path": "frontend/js/components/sidebar.js",
-      "bytes": 3450,
-      "sha256": "b75db9d51a992c5ecb23122c4133d4c475f62db8d32a5f90cad1e575ca768c18"
+      "bytes": 3410,
+      "sha256": "2af19c6cdfad59b2e30d65e393c35444fa2c4fe872b500feb13b01ca96f3a84e"
     },
     {
       "path": "frontend/js/components/studio-controls.js",
@@ -529,8 +549,8 @@
     },
     {
       "path": "frontend/js/core/config.js",
-      "bytes": 2656,
-      "sha256": "86336fd89b9f16c929c55d50ee847a4a75097ad30303e44de1bab8cdc8a9ef3a"
+      "bytes": 2735,
+      "sha256": "b467b11212c6a5004ccb16c899f7379a8fe59b2124195801a6cfefbdf78b2870"
     },
     {
       "path": "frontend/js/core/dom.js",
@@ -626,6 +646,11 @@
       "path": "frontend/js/pages/field.js",
       "bytes": 603,
       "sha256": "8bf4385b662d3fbea79f0d0e551b5a722538f88f06f3cc6928f974a12492c914"
+    },
+    {
+      "path": "frontend/js/pages/help.js",
+      "bytes": 3105,
+      "sha256": "2580923471c14e5b2223f7430b451182725e7cae7ea61dd74fcfa34d0e2e1003"
     },
     {
       "path": "frontend/js/pages/intelligence.js",
@@ -953,6 +978,11 @@
       "sha256": "a2c0d46007741f85d52ed2e08531b110359bfff7c3216661e5e9a06be1907a11"
     },
     {
+      "path": "scripts/pilot-gate.mjs",
+      "bytes": 3310,
+      "sha256": "4a1ab4d896d1bc85938f5b6865b07b98095ac4ab683c0376609da71b4e9108af"
+    },
+    {
       "path": "scripts/postgres-data.mjs",
       "bytes": 4620,
       "sha256": "a3f23444db6537006004f746d84a2af447fe789b185a58312aaee8f4d1c6f177"
@@ -961,6 +991,11 @@
       "path": "scripts/postgres-tools.mjs",
       "bytes": 6268,
       "sha256": "cb994342b4cfc626b1d7fed472cf7bb855fa82fab7e069016cc5997eb11a8ec0"
+    },
+    {
+      "path": "scripts/product-release.mjs",
+      "bytes": 4940,
+      "sha256": "20426dd1efbcfb7a14d2c36a1914f798a6d2054eb27e9d67f6b4cf7e1f123803"
     },
     {
       "path": "scripts/release-verify.mjs",
@@ -1030,7 +1065,7 @@
     {
       "path": "server/index.js",
       "bytes": 36961,
-      "sha256": "a3d3b1c253c3f3e2f28912042fa254be01fbcc00cbc122886412dcb655edfe8a"
+      "sha256": "c7efae5737c6693a937c277f28e907608d85176167807c0cd5b74ccdd32631eb"
     },
     {
       "path": "server/ingestion.js",
@@ -1168,19 +1203,24 @@
       "sha256": "1c7964690eac81b040fddfdff8336f1df36a1f5cf541323256dd49df19144dcc"
     },
     {
+      "path": "tests/release-tools.test.mjs",
+      "bytes": 4514,
+      "sha256": "1fa9b0a24af18fc44662be062bb778c773a61f52663db82cc0e22288f3b60dde"
+    },
+    {
       "path": "package.json",
-      "bytes": 914,
-      "sha256": "4243c637095ab31f2b8cec353cd75eee062a2803a8abef457aa5c8ac15ddf04c"
+      "bytes": 1054,
+      "sha256": "23e09d11a6964c5b8f581f04e1258e749557ef0686a5efea16d172596a9577f6"
     },
     {
       "path": "product-edition.json",
       "bytes": 72,
-      "sha256": "3dc2b1261c2071891b5010c60967bfe7d86a6e9adb6c29903c10bdb37192b0cf"
+      "sha256": "e07554f5ed4ce38c9dcce1b56db1df27fa24c2464e22c141e13ab40ec9e37ca0"
     },
     {
       "path": "README.md",
-      "bytes": 10048,
-      "sha256": "135ae0286a066879dffb1f3b54e2a8b9f0665d924149b42418d1bc595c852680"
+      "bytes": 10763,
+      "sha256": "433b388dce7d1631e5e8e182d016935a12588742a1672e8ff33158fba0d4fb5f"
     }
   ]
 }
