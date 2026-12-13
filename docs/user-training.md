@@ -1,4 +1,4 @@
-# MediaVault 0.5.8 — User handbook and facilitator guide
+# MediaVault 1.0.0-rc.1 — User handbook and facilitator guide
 
 Use an approved disposable practice organization, named role-specific accounts and synthetic or cleared training media. Never use actual consent documents, personal data or passwords in training. The signed-in Help & training page displays relevant module guidance.
 

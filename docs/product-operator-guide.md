@@ -1,4 +1,4 @@
-# MediaVault 0.5.8 — managed local product evaluation
+# MediaVault 1.0.0-rc.1 — managed local product evaluation
 
 This generic distribution is a clean local evaluation build. It contains code, product identity assets and blank organization templates only, not customer photographs, runtime databases, accounts, private configurations or MWA operational documentation. The manifest lists source file SHA-256 checksums; it is an integrity inventory, not a signed attestation. Do not publish or sell this build until intellectual-property, brand, dependency/model licensing, data protection, security and operational approvals have been obtained.
 
@@ -50,7 +50,10 @@ Archive integrity now displays a point-in-time compliance overview for administr
 
 The catalog, role projection and archive inventory use a fresh request-local rights index, not a persistent consent cache. Intake reuses one state snapshot for synchronous admission checks. The current JSON state and PostgreSQL projection rebuild remain single-writer and whole-state operations; this is not a high-volume multi-writer ingestion redesign.
 
-`npm run test:product` executes four synthetic tests, including an isolated HTTP tenant; `npm run benchmark:catalog` measures 1,000, 5,000 and 10,000 synthetic records with in-memory SQLite. The 0.5.6 workflow ran on Windows and Ubuntu without private media, external credentials or model downloads; 0.5.8 installs locked Node dependencies. This is a limited CI gate, not the internal regression suite or a production load test. Generate and review `package-lock.json` with `npm install --package-lock-only --ignore-scripts` before committing it; use `npm ci` for dependency installation afterward. The release inventory describes the extracted ZIP, not a changing Git checkout; verify before importing changes into Git. Never push internal MWA source, seeds, backups or runtime configuration.
+`npm run test:product` executes four synthetic tests, including an isolated HTTP tenant; `npm run benchmark:catalog` measures 1,000, 5,000 and 10,000 synthetic records with in-memory SQLite. The 0.5.6 workflow ran on Windows and Ubuntu without private media, external credentials or model downloads; 1.0.0-rc.1 installs locked Node dependencies. This is a limited CI gate, not the internal regression suite or a production load test. Generate and review `package-lock.json` with `npm install --package-lock-only --ignore-scripts` before committing it; use `npm ci` for dependency installation afterward. The release inventory describes the extracted ZIP, not a changing Git checkout; verify before importing changes into Git. Never push internal MWA source, seeds, backups or runtime configuration.
 
-## 0.5.8 release candidate and handover
+## 1.0.0-rc.1 release candidate and handover
 Help & training is now available after sign-in. See `docs/user-training.md` for the handbook and facilitator plan and `docs/pilot-acceptance-guide.md` for the runbook. `npm run test:product` now runs six synthetic tests. `npm run release:build -- <new-external-directory>` exports reviewed committed generic source and regenerates inventory including lockfile. `npm run acceptance:gate -- <verified-backup> <private-evidence-json>` audits actual backup bytes and reports human evidence gates; it never approves consent or authorizes production. CI now uses the committed lockfile and tests the release export. Hosted runs and target deployment must be verified separately.
+
+## Release candidate
+This is an unsigned, non-production candidate. See `docs/pilot-acceptance-guide.md` for evidence preparation and production readiness. Hosted CI must pass on the exact reviewed candidate commit; no automatic deployment is configured.

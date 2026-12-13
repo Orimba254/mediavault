@@ -30,5 +30,5 @@ export const config = Object.freeze({
     { id: "help", label: "Help & training", icon: "info", href: "help.html" }
   ],
   brand: { light: "assets/brand/mediavault-horizontal.png", dark: "assets/brand/mediavault-horizontal-dark.png", original: "assets/brand/mediavault-original.webp", symbol: "assets/brand/mediavault-symbol.png" },
-  batchLabel: "Connected edition · 0.5.8", notices: { demo: "Private media archive", role: "Private archive" }
+  batchLabel: "Connected edition · 1.0.0-rc.1", notices: { demo: "Private media archive", role: "Private archive" }
 });

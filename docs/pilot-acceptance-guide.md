@@ -1,4 +1,4 @@
-# MediaVault 0.5.8 — Acceptance and operator runbook
+# MediaVault 1.0.0-rc.1 — Acceptance and operator runbook
 
 This is a release candidate, not a production certification. Keep live data, credentials and evidence outside Git. Generic managed instances are local evaluation, not public SaaS.
 
@@ -9,6 +9,14 @@ This is a release candidate, not a production certification. Keep live data, cre
 4. Stop writers before backups. Managed SQLite: `tenant -- backup <id> <new-dir>`; internal operators use protected database wrapper. Run `backup -- verify <dir>` and `acceptance:audit -- <dir>`. Encrypt using `backup:secure -- encrypt <dir> <new-dir>` with privately supplied MV_BACKUP_PASSPHRASE; remove variable afterward. Verify decryption into distinct private directory. Keep off-device encrypted copies and independent keys. Test actual restored application in new runtime, no write-back.
 5. Incident: restrict access, preserve logs, notify IT/data owner, revoke sessions and rotate affected credentials. Never weaken screening or discard held files. Check ambiguous transaction outcome before retry.
 6. Rollback: stop new version, retain failed runtime, assess schema/state compatibility, restore verified pre-upgrade backup into separate runtime; data owner authorizes cutover. Do not overwrite live DB or discard intervening changes.
+
+## Candidate sequence and evidence preparation
+
+1. Preserve the verified 0.5.8 distribution and an independently recoverable institutional backup. Confirm hosted CI for the actual RC commit (Ubuntu and Windows, Node 22 and 24). Re-run target tests on the candidate; 0.5.8 results are baseline evidence only. Internal Windows operators use a fresh dedicated `mediavault_rc1_test` PostgreSQL test database, never the live database.
+2. After authorized archive reconciliation, stop writers and capture a fresh portable backup. Obtain expected asset count and byte total from an independent approved source inventory, not the backup itself. Do not copy historical totals if the archive has changed.
+3. In an existing restricted directory outside all source repositories and the backup, prepare the evidence file using `npm run acceptance:prepare -- <backup> <new-private-evidence-json> <expected-assets> <expected-original-bytes>`. This audits actual bytes, binds the manifest digest, and initializes all 14 gates pending. It refuses overwrite. A successful preparation command is not a passed readiness gate. Fix inventory blockers or availability discrepancies before sign-off. Re-audit if the backup changes.
+4. Obtain named human reviews with dates and restricted references, verify off-device restore, conduct approved loopback rehearsal and target workload tests, document independent security review and authorization. No deployment or rights approval is automatic. Never upload evidence or backups to GitHub.
+5. For the generic release, build from the clean committed source and record commit, archive digest, CI run links and source/licensing review. Mark any GitHub release as a prerelease. Only promote a reviewed RC to stable after all applicable gates are satisfied. A private tag alone is not approval for distribution.
 
 ## Evidence gate
 Copy `pilot-evidence.example.json` outside repository to restricted storage. Set actual expected positive asset and original-byte counts; calculate backup manifest digest with `(Get-FileHash "$backup\manifest.json" -Algorithm SHA256).Hash.ToLowerInvariant()`. For each reviewed gate set status `passed`, actual UTC reviewedOn (YYYY-MM-DD) and a non-sensitive internal evidence reference. Keep unresolved gates pending.

@@ -1,7 +1,8 @@
 name: Product checks
 on:
   push:
-    branches: [main, develop, 'feature/**', 'hotfix/**']
+    branches: [main, develop, 'feature/**', 'hotfix/**', 'release/**']
+  workflow_dispatch:
   pull_request:
     branches: [main, develop]
 permissions:
@@ -11,6 +12,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -19,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: ${{ matrix.node }}
       - run: npm ci --ignore-scripts
       - run: npm run test:product
       - run: npm run benchmark:catalog

@@ -1,6 +1,6 @@
 {
   "name": "mediavault-product",
-  "version": "0.5.8",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -21,6 +21,7 @@
     "benchmark:catalog": "node scripts/benchmark-catalog.mjs",
     "acceptance:gate": "node scripts/pilot-gate.mjs",
     "release:build": "node scripts/product-release.mjs",
+    "acceptance:prepare": "node scripts/pilot-gate.mjs --prepare",
     "start": "node scripts/tenant-tools.mjs list"
   },
   "dependencies": {
